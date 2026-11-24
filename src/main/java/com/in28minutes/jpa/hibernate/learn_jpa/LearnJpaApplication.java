@@ -29,5 +29,6 @@ public class LearnJpaApplication implements CommandLineRunner {
 //		repository.deleteById(10001L);
 
 		repository.save(new Course("Mincroservices in 100 steps"));
+		repository.playWithEntityManager();
 	}
 }

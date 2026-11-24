@@ -1,1 +1,3 @@
-insert into course(id, name) values(10001, 'JPA in 50 Steps');
+insert into course_details(id, fullname, created_date, last_updated_date) values(10001, 'JPA in 50 Steps', CURRENT_TIMESTAMP, current_timestamp);
+insert into course_details(id, fullname, created_date, last_updated_date) values(10002, 'SpringBoot in 50 Steps', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+insert into course_details(id, fullname, created_date, last_updated_date) values(10003, 'Java in 50 Steps', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);

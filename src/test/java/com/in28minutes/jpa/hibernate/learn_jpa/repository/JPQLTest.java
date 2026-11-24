@@ -3,6 +3,7 @@ package com.in28minutes.jpa.hibernate.learn_jpa.repository;
 import com.in28minutes.jpa.hibernate.learn_jpa.LearnJpaApplication;
 import com.in28minutes.jpa.hibernate.learn_jpa.entity.Course;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
@@ -27,7 +28,9 @@ class JPQLTest {
 
 	@Test
 	void jpql_basic() {
-		List resultList = em.createQuery("Select c from Course c").getResultList();
+//		List resultList = em.createQuery("Select c from Course c").getResultList();
+		Query query = em.createNamedQuery("query_get_all_courses");
+		List resultList = query.getResultList();
 		logger.info("Select c from Course c -> {}",resultList);
 	}
 
@@ -40,7 +43,9 @@ class JPQLTest {
 
 	@Test
 	void jpql_where() {
-		TypedQuery<Course> query = em.createQuery("Select c from Course c where name like '%100 steps'", Course.class);
+//		TypedQuery<Course> query = em.createQuery("Select c from Course c where name like '%100 steps'", Course.class);
+		TypedQuery<Course> query = em.createNamedQuery("query_get_100_step_courses", Course.class);
+
 		List<Course> resultList = query.getResultList();
 
 		logger.info("Select c from Course c where name like '%100' -> {}", resultList);

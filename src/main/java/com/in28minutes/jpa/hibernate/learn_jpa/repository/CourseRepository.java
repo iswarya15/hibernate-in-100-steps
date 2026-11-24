@@ -61,7 +61,8 @@ public class CourseRepository {
 
         em.flush(); // Nothing happens; no SQL is sent
 
-
+        Course course2 = findById(10002L);
+        course2.setName("SpringBoot in 50 Steps - Updated");
     }
 
 }
