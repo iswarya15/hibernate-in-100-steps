@@ -5,6 +5,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name="course_details")
@@ -28,6 +30,12 @@ public class Course {
     @CreationTimestamp
     private LocalDate createdDate;
 
+    @OneToMany(mappedBy = "course")
+    private List<Review> reviews = new ArrayList<>();
+
+    @ManyToMany(mappedBy = "courses") // 👈 Must use mappedBy so Hibernate doesn't create a 2nd join table!
+    private List<Student> students = new ArrayList<>();
+
     protected Course() {
 
     }
@@ -46,6 +54,22 @@ public class Course {
 
     public Long getId() {
         return id;
+    }
+
+    public List<Review> getReviews() {
+        return reviews;
+    }
+
+    public void addReview(Review review) {
+        this.reviews.add(review);
+    }
+
+    public void removeReview(Review review) {
+        this.reviews.remove(review);
+    }
+
+    public List<Student> getStudents() {
+        return students;
     }
 
     @Override

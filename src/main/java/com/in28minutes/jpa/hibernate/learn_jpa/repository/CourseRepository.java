@@ -1,12 +1,15 @@
 package com.in28minutes.jpa.hibernate.learn_jpa.repository;
 
 import com.in28minutes.jpa.hibernate.learn_jpa.entity.Course;
+import com.in28minutes.jpa.hibernate.learn_jpa.entity.Review;
 import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+
+import java.util.List;
 
 @Repository
 @Transactional
@@ -63,6 +66,18 @@ public class CourseRepository {
 
         Course course2 = findById(10002L);
         course2.setName("SpringBoot in 50 Steps - Updated");
+    }
+
+    public void addReviewsForCourse(Long courseId, List<Review> reviewList) {
+        Course course = findById(courseId);
+        logger.info("course.getReviews -> {}",course.getReviews());
+
+//        Setting the relationship
+        for(Review review: reviewList) {
+            course.addReview(review);
+            review.setCourse(course);
+            em.persist(review);
+        }
     }
 
 }
