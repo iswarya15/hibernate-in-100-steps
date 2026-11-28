@@ -1,5 +1,6 @@
 package com.in28minutes.jpa.hibernate.learn_jpa.repository;
 
+import com.in28minutes.jpa.hibernate.learn_jpa.entity.Course;
 import com.in28minutes.jpa.hibernate.learn_jpa.entity.Passport;
 import com.in28minutes.jpa.hibernate.learn_jpa.entity.Student;
 import jakarta.persistence.EntityManager;
@@ -42,6 +43,17 @@ public class StudentRepository {
         em.persist(passport);
         Student student = new Student("George");
         student.setPassport(passport);
+        em.persist(student);
+    }
+
+    public void insertStudentAndCourse() {
+        Student student = new Student("Alex");
+        Course course = new Course("Kafka");
+
+
+        student.addCourse(course);
+        course.addStudent(student);
+        em.persist(course);
         em.persist(student);
     }
 
